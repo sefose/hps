@@ -1,0 +1,38 @@
+// Household Task Tracker Database Schema
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed
+  name      String
+  role      Role     @default(USER)
+  points    Int      @default(0)
+  
+  tasks         TaskAssignment[]
+  transactions  PointTransaction[]
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model TaskTemplate {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  points      Int
+  recurrence  Json     // Stores recurrence rule info
+  
+  assignments TaskAssignment[]
+}
+
+model TaskAssignment {
+  id           String   @id @default(uuid())
+  taskId       String
+  userId       String
+  status       Status   @default(PENDING) // PENDING, ASSIGNED, COMPLETED, OVERDUE
+  dueDate      DateTime
+  completedAt  DateTime?
+  
+  task         TaskTemplate @relation(fields: [taskId], references
